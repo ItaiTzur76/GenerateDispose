@@ -1,0 +1,2 @@
+# GenerateDispose
+A Rosyln-powered generator for the Dispose pattern's boilerplate code
