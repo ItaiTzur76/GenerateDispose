@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <!-- Language Setting -->
+    <Nullable>enable</Nullable>
+
+    <!-- Build Setting -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- Static Analysis Setting -->
+    <AnalysisLevel>6.0-recommended</AnalysisLevel>
+  </PropertyGroup>
+</Project>
