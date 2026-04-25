@@ -3,8 +3,42 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <LangVersion>Latest</LangVersion>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <!-- Avoid build break due to warnings of Nuget not containing netstandard2.0 target-framework lib -->
+    <NoWarn>NU5128</NoWarn>
 
+    <Product>$(SolutionName)</Product>
+    <PackageIcon>Logo.png</PackageIcon>
+    <PackageId>$(SolutionName)</PackageId>
+    <VersionPrefix>1.0.0</VersionPrefix>
+    <Authors>Itai Tzur</Authors>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>Dispose, SourceGenerator, Roslyn</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://GitHub.com/ItaiTzur76/GenerateDispose</PackageProjectUrl>
+    <Copyright>Copyright (c) ItaiTzur 2026</Copyright>
+    <Description>A Rosyln-powered generator for the Dispose-pattern's boilerplate code.</Description>
+    <PackageReleaseNotes>
+## 1.0.0:
+
+Initial release
+    </PackageReleaseNotes>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\Logo.png" Pack="true" PackagePath="\" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <!-- Package the generator in the analyzer directory of the nuget package -->
+    <None Include="$(OutputPath)\$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp">
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
 
 </Project>
