@@ -16,7 +16,7 @@
     <VersionPrefix>1.0.0</VersionPrefix>
     <Authors>Itai Tzur</Authors>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageTags>Dispose, SourceGenerator, Roslyn</PackageTags>
+    <PackageTags>IDisposable, Dispose, SourceGenerator, Roslyn</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://GitHub.com/ItaiTzur76/GenerateDispose</PackageProjectUrl>
     <Copyright>Copyright (c) ItaiTzur 2026</Copyright>
