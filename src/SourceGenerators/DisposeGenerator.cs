@@ -32,13 +32,15 @@ internal class {GenerateDisposeAttributeName}(string disposeMethod) : global::Sy
         context.RegisterPostInitializationOutput(static postContext =>
         {
             postContext.AddEmbeddedAttributeDefinition();
-            postContext.AddSource(hintName: $"{GenerateDisposeAttributeName}.g.cs", source: GenerateDisposeAttributeSource);
+            postContext.AddSource(
+                hintName: $"{GenerateDisposeAttributeName}.g.cs", source: GenerateDisposeAttributeSource);
         });
-        var classesToGenerate = context.SyntaxProvider.ForAttributeWithMetadataName(
-            fullyQualifiedMetadataName: GenerateDisposeAttributeMetadataName,
-            predicate: static (syntaxNode, _) => IsSyntaxTarget(syntaxNode),
-            transform: static (context, _) => GetSemanticTarget(context))
-            .Where(static classToGenerate => classToGenerate is not null);
+        var classesToGenerate = context.SyntaxProvider
+                                       .ForAttributeWithMetadataName(
+                                           fullyQualifiedMetadataName: GenerateDisposeAttributeMetadataName,
+                                           predicate: static (syntaxNode, _) => IsSyntaxTarget(syntaxNode),
+                                           transform: static (context, _) => GetSemanticTarget(context))
+                                       .Where(static classToGenerate => classToGenerate is not null);
         context.RegisterSourceOutput(classesToGenerate, Execute);
 
         static bool IsSyntaxTarget(SyntaxNode syntaxNode) => syntaxNode is ClassDeclarationSyntax;
@@ -65,7 +67,8 @@ internal class {GenerateDisposeAttributeName}(string disposeMethod) : global::Sy
             {
                 var compilation = context.SemanticModel.Compilation;
                 var disposableSymbol = compilation.GetTypeByMetadataName(typeof(IDisposable).FullName);
-                var generateDisposeAttributeSymbol = compilation.GetTypeByMetadataName(GenerateDisposeAttributeMetadataName)!;
+                var generateDisposeAttributeSymbol = compilation.GetTypeByMetadataName(
+                    GenerateDisposeAttributeMetadataName)!;
                 var ancestorNamedTypeSymbol = typeSymbol;
                 do
                 {
@@ -82,9 +85,9 @@ internal class {GenerateDisposeAttributeName}(string disposeMethod) : global::Sy
 
                     bool AncestorTypeImplementsOrGeneratesDisposable()
                         => ancestorNamedTypeSymbol.AllInterfaces
-                        .Any(interfaceSymbol => interfaceSymbol.EqualsWithDefaultComparer(disposableSymbol))
+                            .Any(interfaceSymbol => interfaceSymbol.EqualsWithDefaultComparer(disposableSymbol))
                         || ancestorNamedTypeSymbol.GetAttributes()
-                        .Any(attributeData => generateDisposeAttributeSymbol.EqualsWithDefaultComparer(attributeData.AttributeClass));
+                            .Any(attributeData => generateDisposeAttributeSymbol.EqualsWithDefaultComparer(attributeData.AttributeClass));
                 } while (true);
             }
         }

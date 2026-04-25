@@ -19,14 +19,6 @@ internal sealed partial class GenerateDisposeStepDefinitions
         _disposable!.Dispose();
     }
 
-    /*public static Task OpenMyTxtAsync()
-    {
-        using FileStream fileStream = new(@"D:\My Documents\my.txt", FileMode.Open, FileAccess.Read);
-        return CompletedAsync();
-    }
-
-    private static Task CompletedAsync() => Task.CompletedTask;*/
-
     [Given("a sealed Dispose-generated orphan class is instantiated")]
     private void GivenASealedDisposeGeneratedOrphanClassIsInstantiated()
     {
