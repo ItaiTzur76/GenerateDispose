@@ -1,6 +1,7 @@
 <Project>
   <PropertyGroup>
     <!-- Language Setting -->
+    <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
 
     <!-- Build Setting -->
@@ -9,4 +10,8 @@
     <!-- Static Analysis Setting -->
     <AnalysisLevel>6.0-recommended</AnalysisLevel>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="UsingAsync" PrivateAssets="all" IncludeAssets="analyzers" />
+  </ItemGroup>
 </Project>
