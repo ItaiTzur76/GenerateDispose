@@ -4,9 +4,12 @@
 **GenerateDispose** is a Rosyln-powered generator for the Dispose pattern's boilerplate code.
 
 ## Motivation
+The purpose of this package is to allow C# developers to replace over 10 lines of boilerplate code with a single attribute when implementing the Dispose pattern, and also make the implemented pattern accommodate itself to future changes in the class modifiers.
+
+## Example
 Suppose you have a class like the following:
 ```cs
-public sealed class MySpecialStream : IDisposable
+public sealed class StreamOfConsciousness : IDisposable
 {
     // some field declarations
 
@@ -16,7 +19,7 @@ public sealed class MySpecialStream : IDisposable
 The IDE would show [a CS0535 error](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-messages/interface-implementation-errors#:~:text=contract%3A-,CS0535%3A,member.) on `IDisposable`.
 Selecting [Implement interface with Dispose pattern](https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/implementing-dispose#implement-the-dispose-pattern) from the _Show potential fixes_ menu would change the class into something like:
 ```cs
-public sealed class MySpecialStream : IDisposable
+public sealed class StreamOfConsciousness : IDisposable
 {
     // some field declarations
     private bool _disposedValue;
@@ -63,7 +66,7 @@ That is a lot of redundant manual work for simply maintaining the boilerplate co
 And that is where this source-generator comes in. Consider the following rephrase:
 ```cs
 [GenerateDispose(nameof(DisposeImpl))]
-public sealed partial class MySpecialStream : IDisposable
+public sealed partial class StreamOfConsciousness : IDisposable
 {
     // some field declarations
 
@@ -77,17 +80,29 @@ public sealed partial class MySpecialStream : IDisposable
 ```
 This is almost identical to the original snippet, except a method that handles the disposal has been added (I called it `DisposeImpl` but you can call it however you want) and a `GenerateDispose` attribute has been added to the class (now also made `partial`), with the `nameof` that disposal-method as its only argument.
 
-And that's it. All the boilerplate code is generated and handled out of view, and accommodates itself to changes such as `sealed` changes or `IDisposable` parent classes. The only thing you have to make sure is that the dispoing method (`DisposeImpl` in this example) is one that can be called without providing any arguments.
+And that's it. All the boilerplate code is generated and handled out of view, and accommodates itself to changes such as `sealed` changes or `IDisposable` parent classes. (You can see that even the ` : IDisposable` suffix of the class declaration line is not necessary anymore.) You end up with code that is much more focused on your core business, with a lot less clutter. Just make sure the disposing method (`DisposeImpl` in this example) is one that can be called without providing any arguments, and you're good.
+
+If you want to see the members generated for the currently edited class – namely two `public void Dispose` methods and a `private int _isDisposed` field – you can find them (as grayed-out) in the member drop-down list of the navigation bar.
 
 ## Requirements
 **SDK**: [.NET 10.0](https://dotnet.microsoft.com/download/dotnet/10.0) and up. (Use `dotnet --version`, `dotnet --info` or [any other way](https://learn.microsoft.com/en-us/dotnet/core/install/how-to-detect-installed-versions) to retrieve the .NET version you have installed.)
 
 ## Install and Setup
-To use GenerateDispose, include [the GenerateDispose NuGet package](https://www.NuGet.org/packages/GenerateDispose) in your C# project.
+To use **GenerateDispose**, include its package in your C# project by either following the package installation command (for your tool of choice) in [the **GenerateDispose** NuGet package](https://www.NuGet.org/packages/GenerateDispose) page, or searching for (and installing) it via the _NuGet Package Manager_.
 
+It is recommended you [manage your packages centrally](https://DevBlogs.microsoft.com/dotnet/introducing-central-package-management), either manually or by following the package installation command for CPM in the NuGet package page. If you do that, you can make **GenerateDispose** available in all projects of your solution by adding the following to an `ItemGroup` element in [your Directory.Build.props file](https://learn.microsoft.com/en-us/visualstudio/msbuild/customize-by-directory) instead of in each project separately:
+```xml
+<PackageReference Include="GenerateDispose" PrivateAssets="all" IncludeAssets="analyzers" />
+```
+It is then also recommended you add the following to [your Directory.Build.props file](https://learn.microsoft.com/en-us/visualstudio/msbuild/customize-by-directory):
+```xml
+<ItemGroup>
+  <Using Include="GenerateDispose.SourceGenerators" />
+</ItemGroup>
+```
 ## Acknowledgement
 Special thanks go to [Yehuda Arkin Adar](https://GitHub.com/YudApps) without whose experience, professional advice and reviews this generator could not have been implemented with the quality it has today.
 
-The logo of this project was designed by the very skilled [Naama Haklai](https://www.instagram.com/_duck_pie).
+The logo of this project was designed by the very skilled [@_duck_pie](https://www.instagram.com/_duck_pie).
 
 Happy coding!
