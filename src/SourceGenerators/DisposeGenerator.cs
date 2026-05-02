@@ -20,7 +20,7 @@ internal sealed class DisposeGenerator : IIncrementalGenerator
 /// <para>Note: there is no need to manually call ""base.Dispose"" from this method.</para>
 /// </param>
 [global::Microsoft.CodeAnalysis.EmbeddedAttribute]
-[global::System.AttributeUsage(AttributeTargets.Class)]
+[global::System.AttributeUsage(global::System.AttributeTargets.Class)]
 #pragma warning disable CS9113 // Parameter is unread.
 internal class {GenerateDisposeAttributeName}(string disposeMethod) : global::System.Attribute
 #pragma warning restore CS9113 // Parameter is unread.
@@ -106,7 +106,7 @@ internal class {GenerateDisposeAttributeName}(string disposeMethod) : global::Sy
                 hintName: $"{namespaceName}.{classToGenerate.ClassMetadataName}.g.cs",
                 source: $@"namespace {namespaceName};
 
-partial class {classToGenerate.ClassName}{(overridesDisposable ? null : " : IDisposable")}
+partial class {classToGenerate.ClassName}{(overridesDisposable ? null : " : global::System.IDisposable")}
 {{
     private int _isDisposed;
 

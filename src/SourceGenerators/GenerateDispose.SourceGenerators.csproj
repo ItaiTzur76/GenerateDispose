@@ -13,7 +13,7 @@
     <Product>$(SolutionName)</Product>
     <PackageIcon>Logo.png</PackageIcon>
     <PackageId>$(SolutionName)</PackageId>
-    <VersionPrefix>1.0.0</VersionPrefix>
+    <VersionPrefix>1.0.1</VersionPrefix>
     <Authors>Itai Tzur</Authors>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>IDisposable, Dispose, SourceGenerator, Roslyn</PackageTags>
@@ -22,6 +22,14 @@
     <Copyright>Copyright (c) ItaiTzur 2026</Copyright>
     <Description>A Rosyln-powered generator for the Dispose-pattern's boilerplate code.</Description>
     <PackageReleaseNotes>
+## 1.0.1:
+
+Non-Functional:
+# Improve README.md
+
+Bug fixes:
+# Fully qualify all System classes in generated code
+
 ## 1.0.0:
 
 Initial release
